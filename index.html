@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance review · Mirabella Akwaa-Mensah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#183438;font:15px/1.5 system-ui,sans-serif}header{background:#103637;color:white}main,header>div{max-width:1210px;margin:auto;padding:22px 32px}.flex,header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:18px}header b{color:#99ebc6;margin-right:10px}header small{color:#b5e5da}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:18px}p,small,label{color:#4e686b}small,label{font-size:13px}button,input,select{font:inherit;font-size:14px;border:1px solid #c8d5d5;background:white;border-radius:7px;padding:9px;color:#103637;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#166659;background:#eaf7f3}.primary{color:white;background:#086455;border-color:#086455}.primary:hover{background:#114c43}button:disabled{opacity:.5;cursor:default}section,details,.metric{background:white;border:1px solid #dae3e1;border-radius:12px;padding:18px}details{margin-top:18px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}.metric{text-align:left;border-top:3px solid var(--c);padding:13px 16px}.metric strong{display:block;font-size:29px}.metric span{color:#495f62;font-size:13px}.active{box-shadow:0 0 0 2px #167466}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(318px,1fr);gap:16px;align-items:start}#rows{margin:14px -18px 0}.row{border:0;border-top:1px solid #e8eceb;width:100%;display:grid;grid-template-columns:1.45fr 1fr 1.25fr;align-items:center;text-align:left;gap:6px;padding:13px 16px;border-radius:0;font-weight:500}.row small{display:block;font-weight:400}.chosen{background:#edf8f4;box-shadow:inset 4px 0 #137360}.pill{display:inline-block;font-size:12px;background:var(--bg);color:var(--c);border-radius:6px;padding:5px 8px;justify-self:start;font-weight:650}#side label{display:block;margin-top:12px}#side select,#side input{display:block;width:100%;margin-top:4px}#draft{white-space:pre-wrap;font:14px/1.55 system-ui;background:#f2f6f5;padding:14px;border-radius:8px;margin:10px 0}#reason{font-size:14px;margin:12px 0}hr{border:0;border-top:1px solid #dae3e1;margin:16px 0}.hint{background:#def1ea;padding:12px 16px;border-radius:8px;margin-top:16px;font-size:14px}footer{padding:22px 0;color:#526b6a;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}#log{max-height:230px;overflow:auto;font-size:14px}.bar{height:6px;background:#e1ebe8;margin:8px 0;border-radius:9px;overflow:hidden}.bar div{height:100%;background:#087769}#tests{white-space:pre-line} @media(max-width:940px){.grid{grid-template-columns:1fr}#stats{grid-template-columns:repeat(3,1fr)}main,header>div{padding:16px}.row{font-size:13px}.metric{padding:8px}}@media(max-width:550px){#stats{grid-template-columns:1fr 1fr}.row{padding:12px 8px}.row small,.pill{font-size:11px}h1{font-size:26px}}
+#snapshot{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:15px 0 8px}#snapshot div{background:#edf6f4;padding:10px;border-radius:7px}#snapshot strong{display:block;font-size:23px;color:#086455}#snapshot small{display:block;font-size:12px}#nextsteps{padding-left:20px;margin-bottom:0}#nextsteps li{margin:6px 0}#nextsteps small{color:#086455}@media(max-width:1050px){#snapshot{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){#snapshot{grid-template-columns:repeat(2,1fr)}}</style>
+<header><div><strong><b>✓</b> Compliance review</strong><small>PORTFOLIO DEMO &nbsp; / &nbsp; FICTIONAL DATA ONLY</small></div></header>
+<main><div class="flex"><div><h1>Credential renewals</h1><p>Review missing evidence and upcoming deadlines.</p></div><div class="actions"><button id="reset">Reset demo</button><button id="export" class="primary">Export approved drafts</button></div></div>
+<div class="hint">Try LIC-101. Change its evidence to Verified, then check the counts and activity log. No emails are sent.</div>
+<details><summary>Review rules &amp; demo controls</summary>
+<div class="flex" style="margin-top:12px"><label>Review date <input id="date" type="date" min="2000-01-01" max="2099-12-31"></label><label>Reminder window <select id="window"><option>3</option><option selected>7</option><option>14</option><option>30</option></select> days</label><button id="check">Run rule tests</button></div>
+<div id="legend" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"></div><p>Colours show risk and timing. Changing the reminder window affects routing only. A missing deadline requires review even when evidence is verified.</p><p>These are illustrative internal rules. Each row represents a renewal task. Verified evidence closes the task once a date is present. An absent deadline blocks approval. Overdue drafts ask the compliance lead for routine follow-up at Low, contact within one business day at Medium, same-day intervention at High and immediate management escalation with daily monitoring at Critical. Submitted documents go to a reviewer. Missing evidence due today or within the window triggers an owner reminder. Later deadlines stay on watch.</p>
+<p>Changing a rule or the review date clears approvals. All edits stay in this tab and disappear on reload. CSV exports contain approved draft messages only. Approval never verifies a credential or sends a message.</p><p id="tests" role="status"></p></details>
+<section style="margin-top:18px"><div class="flex"><div><h2>Executive compliance summary</h2><small id="asof"></small></div><button id="management" class="primary">Download report (PDF)</button></div><div id="snapshot"></div><small>Counts overlap. This summary includes all tasks regardless of the queue filter.</small><details><summary>Recommended management actions</summary><ul id="nextsteps"></ul></details></section>
+<section style="margin-top:14px"><div class="flex"><h2>Quality assurance</h2><strong id="qaStatus"></strong></div>
+<p id="qaIssues" style="color:#a13129"></p><p id="qaNotice" style="margin:6px 0 12px"></p>
+<div class="actions"><button id="qaRun">Run checks</button><button id="qaTest">Test checker</button></div>
+<p role="status" id="qaLive"></p><div id="qaResults" style="white-space:pre-line;font-size:14px"></div>
+<small>Checks run before approval and download. Test checker uses separate examples and leaves your tasks unchanged.</small></section>
+<div id="stats"></div><div class="grid"><section><div class="flex"><h2 id="heading">Review queue</h2><select aria-label="Filter queue" id="filter"></select></div><div id="rows"></div><hr><strong id="progress"></strong><div class="bar"><div id="fill"></div></div><small id="summary"></small></section><section id="side"></section></div>
+<details open><summary>Activity log</summary><div id="log" aria-live="polite"></div></details>
+<footer>Mirabella Dzidzor Akwaa-Mensah &nbsp; · &nbsp; Independent portfolio prototype &nbsp; · &nbsp; Local simulation</footer></main>
+<script>
+const el=id=>document.getElementById(id),days=86400000,iso=d=>d.toISOString().slice(0,10),local=new Date(),today=iso(new Date(local.getTime()-local.getTimezoneOffset()*60000)),fmt=s=>s?new Date(s+'T00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'No date';
+const groups=['All tasks','Overdue','Reminders','Needs review','Closed','On watch'],colors=['#21595c','#a13129','#93520c','#5551a2','#0c7057','#48686e'],bgs=['#edf3f4','#ffebe7','#fff2d8','#eeeaff','#dbf5e9','#edf3f4'],states=['Missing','Submitted','Verified'];
+let data,selected,filter,day,w,events;
+function rule(d,e,n){if(d===null)return 3;if(e==='Verified')return 4;if(d<0)return 1;if(e==='Submitted')return 3;return d<=n?2:5}
+function analyze(r){
+let d=r.due?Math.round((Date.parse(r.due)-Date.parse(day))/days):null,k=rule(d,r.e,w),when=d===null?'Missing date':d===0?'Due today':d<0?Math.abs(d)+' days late':d+' days left';
+when=when.replace(/^1 days/,'1 day');
+let why=!r.due?'A deadline is missing. Confirm it before routing this task.':k===4?'A reviewer verified the renewal evidence. No further follow-up.':k===1?'The deadline passed without verification. Escalate to the compliance lead.':k===3?'Documents are waiting for human verification. Avoid a duplicate request.':k===2?'Evidence is missing and the deadline falls within the reminder window.':'Outside the reminder window. No action today.';
+let to=k===1?'Compliance lead':k===2?r.owner:'Document reviewer',msg='';
+if(k===1){
+const level=risk(d,r.e), submitted=r.e==='Submitted', title=r.name.replace(/\b\w/g,c=>c.toUpperCase());
+const subject=['Critical Compliance Escalation','Urgent Action Required','Timely Action Required','Follow-up Required'][level];
+const status=submitted?'Renewal evidence has been submitted and is awaiting verification.':'The required renewal evidence remains outstanding.';
+const timing='The renewal deadline for '+r.owner+'’s '+title+' passed on '+fmt(r.due)+'. The task is now '+(-d)+(d===-1?' day':' days')+' overdue. ';
+const action=[
+'Please escalate this matter to the appropriate management team immediately. '+(submitted?'Assign a reviewer to verify the submitted evidence immediately. ':'')+'Confirm the current '+(/licence/.test(r.name)?'licensing':'renewal')+' status, assess any potential regulatory and operational exposure, and determine whether interim risk mitigation measures are necessary.\n\nDocument all findings, corrective actions, responsible parties and anticipated resolution timelines. Maintain daily monitoring until the matter is resolved.',
+(submitted?'Please follow up with the document reviewer immediately and determine the cause of the verification delay.':'Please initiate immediate follow-up with '+r.owner+' and determine the cause of the delay.')+' Confirm a corrective action plan by the end of the business day.\n\nAssess any potential regulatory or operational implications and determine whether further escalation to management is warranted.',
+(submitted?'Please contact the document reviewer within one business day to identify any barriers to verification and confirm a review completion date.':'Please contact '+r.owner+' within one business day to confirm the renewal status, identify any barriers to submission and obtain a confirmed submission date.')+'\n\nPlease document the outcome and any further action required.',
+submitted?'Please follow up with the document reviewer to confirm the review status and obtain an anticipated verification date.':'Please follow up with '+r.owner+' to confirm the status of the renewal and obtain an anticipated submission date.'
+][level];
+msg='To: '+to+'\nSubject: '+subject+' – '+r.id+' | '+title+'\n\n'+timing+status+'\n\n'+action;
+}else if(r.due&&k<4){
+let task=r.id+' · '+r.name,body=k===2?'Please upload the renewal evidence by '+fmt(r.due)+'. If you expect a delay, please let us know when it will be available.':'Please review the submitted renewal evidence by '+fmt(r.due)+' and record whether it meets the requirements.';
+msg='To: '+to+'\nSubject: '+(k===2?'Reminder':'Review requested')+' | '+task+'\n\n'+body}
+return {...r,d,k,when,why,msg,to,risk:risk(d,r.e)}}
+const labels=['Critical','High','Medium','Low','Action Required','Upcoming','On Track','Review Required','Closed'];
+const shades=['#b91c1c','#ff9038','#ffe369','#ffc4df','#155ac0','#cdeaff','#e5e7eb','#7041a6','#09543b'];
+const ranges=['7+ days late','5–6 days late','3–4 days late','1–2 days late','Due today','Due in 1–7 days','Due in 8+ days','Missing deadline','Verified with date'];
+function risk(d,e){return d===null?7:e==='Verified'?8:d<=-7?0:d<=-5?1:d<=-3?2:d<0?3:d===0?4:d<=7?5:6}
+const badge=i=>'<span class="pill" style="--c:'+([0,4,7,8].includes(i)?'#fff':'#172334')+';--bg:'+shades[i]+'">'+labels[i]+'</span>';
+el('legend').innerHTML=labels.map((_,i)=>'<span>'+badge(i)+' <small>'+ranges[i]+'</small></span>').join('');
+function log(s){events.unshift(new Date().toLocaleTimeString()+' · '+s);el('log').innerHTML=events.map(x=>'<p>'+x+'</p>').join('')}
+function reset(){
+el('qaLive').textContent='';el('qaResults').textContent='';day=today;w=7;filter=0;selected='LIC-101';events=[];el('date').value=day;el('window').value=w;el('tests').textContent='';
+data=[['Broker licence','Taylor',-4,0],['Agency registration','Morgan',-1,1],['Training certificate','Avery',0,0],['Producer licence','Sam',3,0],['Coverage certificate','Jay',7,0],['Privacy training','Alex',4,1],['Agency licence','Devin',null,0],['Broker registration','Jordan',9,0],['Training certificate','Casey',22,0],['Producer licence','Riley',-2,2],['Agency registration','Kai',5,2],['Coverage certificate','Jamie',15,2]].map(([name,owner,n,e],i)=>({id:'LIC-'+(101+i),name,owner,due:n===null?'':iso(new Date(Date.parse(day)+n*days)),e:states[e],decision:''}));
+log('Loaded 12 fictional tasks for '+fmt(day)+'.');render()}
+function inspectTask(r,reportOnly=false){
+ const problems=[], flag=t=>problems.push(r.id+' · '+t);
+ if(!r.owner?.trim()||!r.name?.trim()||!states.includes(r.e))flag('Check owner, credential and evidence status.');
+ if(r.due&&(!Number.isFinite(Date.parse(r.due))||iso(new Date(r.due))!==r.due))flag('Correct the deadline.');
+ const delta=r.due?(Date.parse(day)-Date.parse(r.due))/86400000:null;
+ let route,band;
+ if(!r.due){route=3;band=7}
+ else if(r.e==='Verified'){route=4;band=8}
+ else if(delta>0){route=1;band=delta<3?3:delta<5?2:delta<7?1:0}
+ else{band=delta===0?4:delta< -7?6:5;route=r.e==='Submitted'?3:delta< -w?5:2}
+ if(r.k!==route||r.risk!==band||r.d!==(delta===null?null:-delta))flag('Recalculate the deadline, risk and routing.');
+ if(reportOnly===true)return problems;
+ if(!r.due||route>3){
+ if(r.msg||r.decision==='Approved')flag('Remove the draft or approval from this ineligible task.');
+ return problems;
+ }
+ const recipient=route===2?r.owner:route===3?'Document reviewer':'Compliance lead';
+ const m=r.msg||'',subject=m.split('\n')[1]||'';
+ if(r.to!==recipient||m.split('\n')[0]!=='To: '+recipient)flag('Check the recipient. Expected '+recipient+'.');
+ const expected=route===1?['Critical Compliance Escalation','Urgent Action Required','Timely Action Required','Follow-up Required'][band]:route===2?'Reminder':'Review requested';
+ if(!subject.startsWith('Subject: '+expected+' ')||!subject.includes(r.id)||!subject.toLowerCase().endsWith(r.name.toLowerCase()))flag('Check the task and urgency in the subject.');
+ if(!m.includes(fmt(r.due)))flag('Refresh the deadline in the draft.');
+ if(route===1){
+ if(!m.includes(r.owner+'’s')||!m.includes('now '+delta+(delta===1?' day':' days')+' overdue')||!m.includes(['daily monitoring','end of the business day','within one business day','anticipated'][band]))flag('Check the escalation timing and owner.');
+ if(r.e==='Missing'&&!m.includes('remains outstanding'))flag('Confirm that evidence is missing.');
+ }
+ if(r.e==='Submitted'&&(/upload|remains outstanding|submission date/i.test(m)||!m.includes('submitted')||(route===1&&!m.includes('reviewer'))))flag('Route submitted evidence for review without requesting it again.');
+ if(route===2&&!m.includes('upload the renewal evidence'))flag('Check the reminder request.');
+ return problems;
+}
+function inspectReport(rows,report){
+ const problems=[],active=data.filter(r=>!r.due||r.e!=='Verified');
+ const n=f=>active.filter(f).length,late=r=>r.due&&r.due<day,age=r=>(Date.parse(day)-Date.parse(r.due))/86400000;
+ const totals=[active.length,n(r=>age(r)>=7)+' / '+n(r=>age(r)>=5&&age(r)<7),n(r=>r.due===day),n(r=>age(r)<0&&age(r)>=-7),n(r=>r.e==='Missing'),n(r=>r.e==='Submitted')];
+ const notes=[(data.length-active.length)+' closed of '+data.length,n(late)+' overdue in total','Open tasks','Next 7 days',n(r=>late(r)&&r.e==='Missing')+' overdue',n(r=>late(r)&&r.e==='Submitted')+' overdue'];
+ if(report.stats.length!==6||totals.some((v,i)=>report.stats[i]?.[1]!==v||report.stats[i]?.[2]!==notes[i])||report.undated!==n(r=>!r.due))problems.push('Report totals disagree with the source tasks. Recalculate the summary.');
+ const ids=a=>a.map(r=>r.id).sort().join('|');
+ if(ids(rows)!==ids(data)||ids(active)!==ids(report.open)||new Set(rows.map(r=>r.id)).size!==data.length)problems.push('Check for missing, duplicate or incorrectly closed tasks.');
+ if(report.actions.some(([,list])=>list.some(id=>!active.some(r=>r.id===id))))problems.push('Remove closed or unknown tasks from management actions.');
+ return problems;
+}
+function screen(rows,report){
+ const errors=rows.flatMap(r=>inspectTask(r)).concat(inspectReport(rows,report));
+ for(const r of rows)if(r.decision==='Approved'&&r.approvedText!==r.msg)errors.push(r.id+' · Draft changed. Review and approve again.');
+ const missing=rows.filter(r=>!r.due);
+ el('qaStatus').textContent=errors.length?'Check required · '+errors.length+' issues':'Checks passed · '+rows.length+' tasks reviewed';
+ el('qaStatus').style.color=errors.length?'#a13129':'#086455';
+ el('qaIssues').textContent=errors.join(' ');
+ el('qaNotice').textContent=missing.length?'Missing deadline · '+missing.map(r=>r.id).join(', ')+'. Drafts for these tasks stay blocked. The report includes them for follow-up.':'All deadlines recorded.';
+ return errors;
+}
+function gate(action,issues){
+ const text=action+(issues.length?' blocked. '+issues.join(' '):' · Checks passed.');
+ el('qaLive').textContent=text;
+ el('qaLive').style.color=issues.length?'#a13129':'#086455';
+ if(issues.length)el('qaLive').scrollIntoView?.({block:'center'});
+ log(text);return !issues.length;
+}
+el('qaRun').onclick=()=>{
+ const rows=data.map(analyze),issues=screen(rows,reportData(rows));
+ if(selected&&el('draft')&&rows.find(r=>r.id===selected)?.msg&&el('draft').textContent!==rows.find(r=>r.id===selected).msg)issues.push('Displayed draft changed. Reselect the task.');
+ gate('Manual review',issues);
+};
+el('qaTest').onclick=()=>{
+ const sample=analyze({id:'LIC-999',owner:'Demo',name:'Broker licence',e:'Submitted',due:iso(new Date(Date.parse(day)-7*days))});
+ const rows=data.map(analyze),report=reportData(rows);
+ report.stats[0][1]++;
+ const tests=[
+ ['Valid draft accepted',inspectTask(sample).length===0],
+ ['Wrong recipient blocked',inspectTask({...sample,to:'Demo'}).length>0],
+ ['Stale deadline blocked',inspectTask({...sample,msg:sample.msg.replace(fmt(sample.due),'old date')}).length>0],
+ ['Duplicate evidence request blocked',inspectTask({...sample,msg:sample.msg+' Please upload again.'}).length>0],
+ ['Incorrect risk blocked',inspectTask({...sample,risk:3}).length>0],
+ ['Incorrect report total blocked',inspectReport(rows,report).length>0]
+ ];
+ el('qaResults').textContent=tests.map(([s,ok])=>(ok?'PASS':'FAIL')+' · '+s).join('\n');
+ log('Quality simulation · '+tests.filter(x=>x[1]).length+' of 6 passed. No task changes.');
+};
+
+function reportData(rows){
+ const open=rows.filter(r=>r.k!==4).sort((a,b)=>(a.d??99999)-(b.d??99999));
+ const count=f=>open.filter(f).length, critical=count(r=>r.risk===0), high=count(r=>r.risk===1),late=count(r=>r.k===1),review=count(r=>r.e==='Submitted'),undated=count(r=>r.d===null);
+ const stats=[
+ ['Outstanding',open.length,rows.length-open.length+' closed of '+rows.length],
+ ['Critical / High',critical+' / '+high,late+' overdue in total'],
+ ['Due today',count(r=>r.d===0),'Open tasks'],
+ ['Upcoming',count(r=>r.risk===5),'Next 7 days'],
+ ['Missing evidence',count(r=>r.e==='Missing'),count(r=>r.k===1&&r.e==='Missing')+' overdue'],
+ ['Awaiting verification',review,count(r=>r.e==='Submitted'&&r.k===1)+' overdue']];
+ const actions=[
+ [r=>r.risk===0,'Escalate to management immediately and monitor daily.'],
+ [r=>r.risk===1,'Confirm a corrective action plan by close of business.'],
+ [r=>r.risk===2,'Follow up within one business day and document the outcome.'],
+ [r=>r.risk===3,'Confirm the expected submission or review date.'],
+ [r=>r.e==='Submitted','Assign reviewers for submitted evidence. Prioritize overdue items.'],
+ [r=>r.e==='Missing'&&r.d!==null&&r.d>=0&&r.d<=w,'Review owner reminders for missing evidence.'],
+ [r=>r.d===null,'Confirm missing deadlines before routing.']
+ ].map(([f,t])=>[t,open.filter(f).map(r=>r.id)]).filter(x=>x[1].length);
+ if(!actions.length)actions.push([open.length?'Monitor future deadlines. No immediate follow-up is due.':'All tasks are closed.',[]]);
+ return {stats,open,actions,undated};
+}
+function drawReport(rows){
+ const {stats,actions,undated}=reportData(rows);
+ el('asof').textContent=fmt(day)+' · All '+rows.length+' tasks · '+undated+' without a deadline';
+ el('snapshot').innerHTML=stats.map(([t,v,h])=>'<div><small>'+t+'</small><strong>'+v+'</strong><small>'+h+'</small></div>').join('');
+ el('nextsteps').innerHTML=actions.map(([t,ids])=>'<li>'+t+' <small>'+ids.join(', ')+'</small></li>').join('');
+}
+function makePDF(rows,report=reportData(rows)){
+ const {stats,open,actions,undated}=report;
+ let content='',ink='0.06 0.20 0.21',muted='0.25 0.36 0.38',green='0.02 0.38 0.32',white='1 1 1';
+ function rect(x,y,w,h,c){content+=c+' rg '+x+' '+(792-y-h)+' '+w+' '+h+' re f\n'}
+ function line(x,y,s,size=10,b=false,c=ink){
+ let t=String(s).replace(/[^ -~]/g,' ').replace(/[()\\]/g,'\\$&');
+ content+=c+' rg BT /F'+(b?2:1)+' '+size+' Tf '+x+' '+(792-y)+' Td ('+t+') Tj ET\n'}
+ rect(0,0,612,94,ink);line(32,26,'COMPLIANCE REVIEW    /    CREDENTIAL RENEWALS',9,true,'0.63 0.92 0.82');
+ line(32,55,'Executive compliance summary',23,true,white);
+ line(32,78,'Review date  '+fmt(day)+'     /     All '+rows.length+' tasks     /     '+undated+' without a deadline     /     '+w+'-day reminder window',10,false,white);
+ stats.forEach(([t,v,h],i)=>{let x=32+i%3*185,y=108+Math.floor(i/3)*65;rect(x,y,178,60,'0.93 0.97 0.96');line(x+10,y+14,t,10,true);line(x+10,y+36,v,19,true,green);line(x+10,y+51,h,9,false,muted)});
+ line(32,251,'Counts overlap. Upcoming covers days 1-7. A missing date prevents closure, even with verified evidence.',9,false,muted);
+ line(32,279,'Recommended management actions',14,true);
+ let y=300;
+ for(const [t,ids] of actions){
+ line(32,y,t,10,true);y+=12;
+ if(ids.length){for(let i=0;i<ids.length;i+=10){line(32,y,ids.slice(i,i+10).join('   '),9,false,green);y+=11}}y+=1}
+ y+=15;line(32,y,'Outstanding renewals',14,true);y+=10;
+ const xs=[38,97,211,276,354,462];
+ rect(32,y,548,20,ink);['Task ID','Credential','Owner','Deadline','Risk / timing','Evidence'].forEach((t,i)=>line(xs[i],y+14,t,9,true,white));y+=20;
+ open.forEach((r,i)=>{if(i%2===0)rect(32,y,548,16,'0.95 0.97 0.97');
+ let hex=shades[r.risk].slice(1).match(/../g).map(p=>(parseInt(p,16)/255).toFixed(3)).join(' ');
+ rect(346,y+4,4,9,hex);
+ [r.id,r.name,r.owner,fmt(r.due),labels[r.risk],r.e].forEach((t,j)=>line(xs[j],y+12,t,9,j===4));y+=16});
+ if(!open.length)line(38,y+15,'No outstanding renewals.');
+ rect(32,746,548,1,'0.8 0.85 0.84');line(32,764,'Mirabella Dzidzor Akwaa-Mensah    /    Independent portfolio demo    /    Fictional data',9,false,muted);
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream'];
+ let pdf='%PDF-1.4\n',xref='xref\n0 7\n0000000000 65535 f \n';
+ objects.forEach((o,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ return pdf+xref+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF\n';
+}
+el('management').onclick=()=>{
+ const rows=data.map(analyze),report=reportData(rows);
+ const errors=inspectReport(rows,report);
+ for(const r of rows)errors.push(...inspectTask(r,true));
+ if(!gate('PDF download',errors))return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makePDF(rows,report)],{type:'application/pdf'}));
+ a.download='Compliance-Summary-'+day+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ log('Requested management PDF for all '+data.length+' tasks as of '+fmt(day)+'. No email sent.');
+};
+
+function render(){
+let a=data.map(analyze).sort((x,y)=>[0,1,2,3,5,4][x.k]-[0,1,2,3,5,4][y.k]||(x.d??-9999)-(y.d??-9999)),count=k=>a.filter(x=>!k||x.k===k).length;
+drawReport(a);screen(a,reportData(a));el('qaLive').textContent='';el('stats').innerHTML=groups.slice(0,5).map((s,k)=>'<button class="metric '+(filter===k?'active':'')+'" style="--c:'+colors[k]+'" onclick="show('+k+')"><span>'+s+'</span><strong>'+count(k)+'</strong></button>').join('');
+el('filter').innerHTML=groups.map((s,k)=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+s+' ('+count(k)+')</option>').join('');
+let list=a.filter(x=>!filter||x.k===filter);if(!list.some(r=>r.id===selected))selected=list[0]?.id;
+el('rows').innerHTML=list.map(r=>'<button class="row '+(selected===r.id?'chosen':'')+'" onclick="pick(\''+r.id+'\')"><span>'+r.name+'<small>'+r.id+' · '+r.owner+'</small></span><span>'+fmt(r.due)+'<small>'+(r.k===4?'Verified':r.when)+'</small></span><span>'+badge(r.risk)+'<small>'+(r.k===4?'':groups[r.k]+' · ' )+(r.decision||r.e)+'</small></span></button>').join('')||'<p style="padding:16px">No tasks in this view.</p>';
+let approved=a.filter(r=>r.decision==='Approved').length,ready=a.filter(r=>r.msg).length;
+el('progress').textContent=approved+' of '+ready+' drafts approved';el('fill').style.width=(ready?100*approved/ready:0)+'%';el('summary').textContent=count(5)+' on watch · '+a.filter(r=>!r.due).length+' missing a deadline · '+fmt(day);el('export').disabled=!approved;
+let r=a.find(x=>x.id===selected);if(!r){el('side').innerHTML='<button onclick="show(0)">Show all tasks</button>';return}
+el('side').innerHTML='<div class="flex"><strong>'+r.id+'</strong>'+badge(r.risk)+'</div><h2 style="margin-top:10px">'+r.name+'</h2><small>'+groups[r.k]+' · Assigned to '+r.owner+'</small><label>Renewal deadline<input id="due" type="date" min="2000-01-01" max="2099-12-31" value="'+r.due+'"></label><label>Evidence status<select id="e">'+states.map(s=>'<option '+(r.e===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label><p id="reason">'+r.why+'</p>'+(r.msg?'<hr><strong>Draft message</strong><div id="draft"></div><div class="actions"><button class="primary" onclick="decide(true)">Approve draft</button><button onclick="decide(false)">Hold</button></div><p style="margin-top:8px">'+(r.decision||'Awaiting your review')+'</p>':'');
+if(r.msg)el('draft').textContent=r.msg;
+for(let key of ['due','e'])el(key).onchange=function(){if(!this.validity.valid){render();return}let row=data.find(x=>x.id===selected);let old=row[key];row[key]=this.value;row.decision='';log(row.id+' · '+(key==='due'?'Deadline':'Evidence')+' changed from '+(old||'missing')+' to '+(this.value||'missing')+' → '+groups[analyze(row).k]+'. Prior decision cleared.');render()}
+}
+function show(n){filter=n;render()}function pick(id){selected=id;render();if(innerWidth<941)el('side').scrollIntoView()}
+function decide(yes){let r=data.find(x=>x.id===selected);const row=analyze(r);if(!row.msg)return;
+ if(yes){const errors=inspectTask(row);if(el('draft').textContent!==row.msg)errors.push('Draft changed. Reselect the task and review the current text.');
+ if(!gate(r.id+' approval',errors))return;}
+ r.approvedText=yes?row.msg:'';r.decision=yes?'Approved':'Held';log(r.id+' · '+r.decision+' draft. No message sent.');render()}
+el('filter').onchange=e=>show(+e.target.value);el('reset').onclick=reset;
+for(let k of ['date','window'])el(k).onchange=()=>{if(!el('date').value||!el('date').validity.valid){el('date').value=day;return}day=el('date').value;w=+el('window').value;data.forEach(r=>r.decision='');log('Recalculated for '+fmt(day)+' with a '+w+'-day window. Cleared previous decisions.');render()};
+el('check').onclick=()=>{let tests=[[-1,0,1],[0,0,2],[w,0,2],[w+1,0,5],[null,0,3],[2,1,3],[-1,1,1],[-1,2,4],[null,2,3]];el('tests').textContent=tests.map(([d,s,k])=>(rule(d,states[s],w)===k?'PASS':'FAIL')+' · '+states[s]+' / '+(d===null?'no date':d+' days from review')+' → '+groups[k]).join('\n')};
+el('export').onclick=()=>{let rows=data.map(analyze).filter(r=>r.decision==='Approved');if(!rows.length)return;
+let issues=rows.flatMap(r=>inspectTask(r));for(const r of rows)if(!r.msg||r.msg!==r.approvedText)issues.push(r.id+' · Review and approve the changed draft again.');
+if(!gate('CSV export',issues))return;let lines=[['Review date','Task ID','Due','Status','Risk / timing','Recipient','Draft'],...rows.map(r=>[day,r.id,r.due,groups[r.k],labels[r.risk],r.to,r.msg])];let csv=lines.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Approved-drafts-'+day+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);log('Requested CSV export for '+rows.map(r=>r.id).join(', ')+'. No email sent.')};reset()
+</script></html>
